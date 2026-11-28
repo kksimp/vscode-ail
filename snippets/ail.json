@@ -1,0 +1,12 @@
+{
+  "main": { "prefix": "main", "body": ["fn main()", "    $0"], "description": "Program entry point" },
+  "fn": { "prefix": "fn", "body": ["fn ${1:name}(${2}) ${3:int}", "    $0"], "description": "Function" },
+  "test": { "prefix": "test", "body": ["@test fn ${1:name}()", "    $0"], "description": "Test function" },
+  "struct": { "prefix": "struct", "body": ["struct ${1:Name}", "    ${2:field} ${3:int}"], "description": "Struct" },
+  "enum": { "prefix": "enum", "body": ["enum ${1:Name}", "    ${2:Variant}"], "description": "Enum" },
+  "method": { "prefix": "method", "body": ["fn ${1:Type}.${2:name}(self) ${3:int}", "    $0"], "description": "Method" },
+  "for": { "prefix": "for", "body": ["for ${1:x} in ${2:items}", "    $0"], "description": "for loop" },
+  "while": { "prefix": "while", "body": ["while ${1:cond}", "    $0"], "description": "while loop" },
+  "if": { "prefix": "if", "body": ["if ${1:cond}", "    $0"], "description": "if" },
+  "match": { "prefix": "match", "body": ["match ${1:value}", "    ${2:Pattern} => $0"], "description": "match" }
+}

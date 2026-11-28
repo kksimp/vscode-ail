@@ -10,6 +10,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: scripts/sync-grammar.sh --check
-      - run: npx vsce package --no-dependencies=false
+      - run: npx vsce package
       - uses: actions/upload-artifact@v4
         with: { name: vsix, path: "*.vsix" }
