@@ -1,8 +1,8 @@
 {
   "name": "ail",
   "displayName": "AIL",
-  "description": "AIL (AI-First Language) syntax highlighting and language server client for `ail lsp`.",
-  "version": "0.2.0",
+  "description": "AIL (AI-First Language): syntax highlighting, language server (diagnostics with rule IDs, hover, go to definition, rename, quick fixes), format on save, run and test lenses, snippets.",
+  "version": "0.3.0",
   "publisher": "voltare",
   "license": "Apache-2.0",
   "repository": {
@@ -14,12 +14,15 @@
   },
   "categories": [
     "Programming Languages",
-    "Linters"
+    "Formatters",
+    "Linters",
+    "Snippets",
+    "Testing"
   ],
   "activationEvents": [
     "onLanguage:ail"
   ],
-  "main": "./extension.js",
+  "main": "./dist/extension.js",
   "contributes": {
     "languages": [
       {
@@ -63,10 +66,29 @@
           "type": "boolean",
           "default": false,
           "markdownDescription": "Set `AIL_LSP_DEBUG=1`: the server prints each `ail` command it runs, with status and stderr."
+        },
+        "ail.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Run above `fn main` and Run test above each `@test` function."
         }
       }
     },
     "commands": [
+      {
+        "command": "ail.run",
+        "title": "AIL: Run File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "ail.test",
+        "title": "AIL: Test File",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "ail.fixAll",
+        "title": "AIL: Fix All"
+      },
       {
         "command": "ail.restartServer",
         "title": "AIL: Restart Language Server"
@@ -75,12 +97,54 @@
         "command": "ail.showLog",
         "title": "AIL: Show Server Log"
       }
-    ]
+    ],
+    "snippets": [
+      {
+        "language": "ail",
+        "path": "./snippets/ail.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[ail]": {
+        "editor.defaultFormatter": "voltare.ail",
+        "editor.formatOnSave": true,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "ail.run",
+          "when": "resourceLangId == ail",
+          "group": "navigation@1"
+        },
+        {
+          "command": "ail.test",
+          "when": "resourceLangId == ail",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "ail.run",
+          "when": "resourceLangId == ail"
+        },
+        {
+          "command": "ail.test",
+          "when": "resourceLangId == ail"
+        }
+      ]
+    }
   },
   "scripts": {
-    "test": "node test/grammar.test.js",
+    "test": "node test/grammar.test.js && node test/lenses.test.js",
     "sync": "scripts/sync-grammar.sh",
-    "package": "vsce package"
+    "build": "esbuild extension.js --bundle --platform=node --format=cjs --external:vscode --minify --outfile=dist/extension.js",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package",
+    "publish:marketplace": "vsce publish",
+    "publish:openvsx": "ovsx publish"
   },
   "dependencies": {
     "vscode-languageclient": "9.0.1"
@@ -88,6 +152,36 @@
   "devDependencies": {
     "@vscode/vsce": "3.2.1",
     "vscode-oniguruma": "2.0.1",
-    "vscode-textmate": "9.1.0"
+    "vscode-textmate": "9.1.0",
+    "esbuild": "0.24.0",
+    "ovsx": "0.10.1"
+  },
+  "homepage": "https://github.com/kksimp/vscode-ail#readme",
+  "bugs": {
+    "url": "https://github.com/kksimp/vscode-ail/issues"
+  },
+  "keywords": [
+    "ail",
+    "ail-lang",
+    "language server",
+    "lsp",
+    "formatter",
+    "snippets",
+    "tests"
+  ],
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1b1b1f",
+    "theme": "dark"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "AIL runs the `ail` executable (and, for a workspace, its `ail` script) to check, format and run code. Trust the folder first.",
+      "restrictedConfigurations": [
+        "ail.path"
+      ]
+    },
+    "virtualWorkspaces": false
   }
 }
