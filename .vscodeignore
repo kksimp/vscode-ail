@@ -1,6 +1,6 @@
 **
 !dist/extension.js
-!syntaxes/**
+!syntaxes/ail.tmLanguage.json
 !snippets/**
 !images/icon.png
 !images/*-preview.png

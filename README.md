@@ -15,6 +15,10 @@ format on save, run and test lenses, and snippets. Licence: Apache-2.0.
 - **Run and test lenses:** *Run* above `fn main`, *Run test* above each `@test` function. Commands *AIL: Run File* and *AIL: Test File* are also in the editor title bar. Output goes to the terminal panel.
 - **Snippets:** `main`, `fn`, `test`, `struct`, `enum`, `method`, `for`, `while`, `if`, `match`.
 
+## Install
+
+Search for **AIL** in the Extensions view (publisher `voltare`), or build it yourself (see Develop).
+
 ## Requirements
 
 The `ail` executable ([install AIL](https://github.com/kksimp/ail#readme)). The extension uses, in order: the `ail.path` setting, the `ail` script
@@ -37,6 +41,13 @@ In an untrusted workspace the extension runs with `ail.path` restricted, because
 ## Not yet
 
 Debugging, semantic tokens, a test explorer view.
+
+## Publish
+
+Bump `version` in `package.json` and add a `CHANGELOG.md` entry, then merge to `main`.
+
+- Open VSX: GitHub, Actions, *publish*, *Run workflow*. It reads the `OVSX_PAT` repository secret.
+- Visual Studio Marketplace: upload the `.vsix` from that run's artifacts at <https://marketplace.visualstudio.com/manage/publishers/voltare>.
 
 ## Develop
 

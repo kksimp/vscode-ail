@@ -1,0 +1,25 @@
+name: publish
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm test
+      - run: scripts/sync-grammar.sh --check
+      - run: npx vsce package
+      - uses: actions/upload-artifact@v4
+        with: { name: vsix, path: "*.vsix" }
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          test -n "$OVSX_PAT" || { echo "Add the OVSX_PAT repository secret first." >&2; exit 1; }
+          npx ovsx create-namespace voltare || echo "namespace not created (it may exist already)"
+          npx ovsx publish ./*.vsix --skip-duplicate

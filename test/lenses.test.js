@@ -14,7 +14,12 @@ eq("# fn main()\n", []);
 eq("@test\r\nfn crlf()\r\n", [{ kind: "test", name: "crlf", line: 1 }]);
 
 assert.strictEqual(resolveAil(" /x/ail ", ["/nope"]), "/x/ail");
-assert.strictEqual(resolveAil("", ["/nope"]), "ail");
+assert.strictEqual(resolveAil("", ["/nope"], "linux"), "ail");
+const os = require("os"), fs = require("fs"), path = require("path");
+const bin = fs.mkdtempSync(path.join(os.tmpdir(), "ail-path-"));
+fs.writeFileSync(path.join(bin, "ail.cmd"), "");
+assert.strictEqual(resolveAil("", [], "win32", { Path: bin }), path.join(bin, "ail.cmd"));
+fs.rmSync(bin, { recursive: true });
 assert.deepStrictEqual(commandFor("/x/ail", ["fmt"], "linux"), { file: "/x/ail", args: ["fmt"], verbatim: false });
 const w = commandFor("C:\\a b\\ail.cmd", ["lsp"], "win32", "cmd.exe");
 assert.deepStrictEqual(w.args, ["/d", "/s", "/c", '""C:\\a b\\ail.cmd" "lsp""']);
