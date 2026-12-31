@@ -2,8 +2,8 @@
 "use strict";
 const path = require("path");
 const vscode = require("vscode");
-const { LanguageClient, TransportKind } = require("vscode-languageclient/node");
-const { resolveAil } = require("./lib/ail");
+const { LanguageClient } = require("vscode-languageclient/node");
+const { resolveAil, commandFor } = require("./lib/ail");
 const { findTargets } = require("./lib/lenses");
 const { formatText } = require("./lib/format");
 
@@ -23,7 +23,9 @@ function serverEnv(ail) {
 
 async function start() {
   const ail = ailPath();
-  const run = { command: ail, args: ["lsp"], transport: TransportKind.stdio, options: { env: serverEnv(ail) } };
+  // No `transport`: stdio is the default, and naming it appends `--stdio` after the quoted `cmd /c` line.
+  const cmd = commandFor(ail, ["lsp"]);
+  const run = { command: cmd.file, args: cmd.args, options: { env: serverEnv(ail), windowsVerbatimArguments: cmd.verbatim } };
   client = new LanguageClient("ail", "AIL", { run, debug: run }, {
     documentSelector: [{ scheme: "file", language: "ail" }],
     outputChannel: log,
