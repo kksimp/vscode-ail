@@ -21,7 +21,7 @@ Search for **AIL** in the Extensions view (publisher `voltare`), or build it you
 
 ## Requirements
 
-The `ail` executable ([install AIL](https://github.com/kksimp/ail#readme)). The extension uses, in order: the `ail.path` setting, the `ail` script
+The `ail` executable, version 0.3.0 or newer for the language server ([install AIL](https://github.com/kksimp/ail#readme)). The extension uses, in order: the `ail.path` setting, the `ail` script
 (`ail.cmd` on Windows) at the workspace root, then `ail` on your PATH. Nothing here runs the compiler itself; the extension
 only starts `ail`.
 
